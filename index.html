@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedAI | Universal Diagnostic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">🏥 MedAI Dashboard</div>
+        <select id="langSelect" onchange="toggleLanguage()">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+        </select>
+    </nav>
+
+    <div class="container">
+        <aside>
+            <h3 id="txt-config">Configuration</h3>
+            <label id="txt-spec">Select Specialty:</label>
+            <select id="category">
+                <option value="Pulmonary (Lungs)">Pulmonary (Lungs)</option>
+                <option value="Orthopedic (Bones/Joints)">Orthopedic (Bones/Joints)</option>
+                <option value="Neurological (Brain/Neurons)">Neurological (Brain/Neurons)</option>
+            </select>
+            
+            <div class="upload-section">
+                <input type="file" id="imageInput" accept="image/*" onchange="previewImage()">
+                <p id="fileName" style="font-size: 12px; color: #aaa; margin-top: 5px;"></p>
+            </div>
+            
+            <button id="analyzeBtn" onclick="analyze()">Execute Diagnostic Pipeline</button>
+        </aside>
+
+        <main>
+            <div class="viewer">
+                <div class="panel">
+                    <h4 id="txt-source">Source Radiograph</h4>
+                    <img id="sourceImg" src="" alt="Pending Upload..." style="display:none; max-width:100%;">
+                </div>
+                <div class="panel">
+                    <h4 id="txt-output">AI Heatmap Result</h4>
+                    <img id="resultImg" src="" alt="Awaiting Analysis..." style="display:none; max-width:100%;">
+                </div>
+            </div>
+            
+            <div id="results" class="results-card" style="display:none;">
+                <h2 id="verdict">Normal</h2>
+                <p id="confidence">Confidence: 0%</p>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
